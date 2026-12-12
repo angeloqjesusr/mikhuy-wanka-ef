@@ -1,6 +1,6 @@
 # Mikhuy Wanka — Plataforma Web de Rescate y Donación de Alimentos (Huancayo, Junín)
 
-**Evaluación Final — Programación Web (Plan 2024)**<br>
+**Evaluación Final — Programación Web**<br>
 **Estudiante:** Angelo Jesús Quintana Rosales<br>
 **Docente:** Ing. Christian Alonso Vega Cervantes
 
