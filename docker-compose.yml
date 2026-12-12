@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mikhuy_wanka_postgres
+    environment:
+      POSTGRES_DB: mikhuy_wanka_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./script.sql:/docker-entrypoint-initdb.d/script.sql
+      - mikhuy_pgdata:/var/lib/postgresql/data
+
+volumes:
+  mikhuy_pgdata:
