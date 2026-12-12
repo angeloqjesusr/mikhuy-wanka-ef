@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar Sesión Segura')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="mw-card p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-shield-lock-fill text-success fs-1"></i>
+                    <h1 class="h4 fw-bold mt-2 mb-1">Acceso Seguro a Mikhuy Wanka</h1>
+                    <p class="small text-muted mb-0">Autenticación protegida con BCrypt y token CSRF</p>
+                </div>
+
+                <div th:if="${param.error}" class="alert alert-danger small" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                    Credenciales inválidas o cuenta desactivada. El intento ha sido registrado en auditoría.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-info small" role="status">
+                    <i class="bi bi-check-circle-fill me-1"></i>Sesión cerrada de forma segura.
+                </div>
+                <div th:if="${mensajeExito}" class="alert alert-success small" role="status" th:text="${mensajeExito}"></div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold small">Correo Electrónico</label>
+                        <input type="email" id="username" name="username" class="form-control" required
+                               placeholder="ejemplo@mikhuywanka.pe" autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold small">Contraseña</label>
+                        <input type="password" id="password" name="password" class="form-control" required
+                               placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-mw-primary w-100 py-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
+                    </button>
+                </form>
+
+                <hr class="my-4">
+                <div class="bg-light border rounded-3 p-3 small">
+                    <div class="fw-bold mb-1 text-dark"><i class="bi bi-key me-1 text-warning"></i>Cuentas de Evaluación RBAC:</div>
+                    <div><strong>Admin:</strong> <code>admin@mikhuywanka.pe</code> / <code>Admin2026*</code></div>
+                    <div><strong>Donante:</strong> <code>donante@mikhuywanka.pe</code> / <code>Donante2026*</code></div>
+                    <div><strong>Comedor:</strong> <code>comedor@mikhuywanka.pe</code> / <code>Comedor2026*</code></div>
+                </div>
+
+                <p class="text-center small mt-3 mb-0">
+                    ¿Aún no perteneces a la red? <a th:href="@{/registro}" class="fw-bold">Regístrate gratis aquí</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

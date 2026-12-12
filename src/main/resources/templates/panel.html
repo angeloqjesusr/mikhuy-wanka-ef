@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Panel de Control')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="mw-card p-4 mb-4">
+        <div class="row align-items-center gy-3">
+            <div class="col-md-8">
+                <span class="badge bg-success mb-2" th:text="'ROL ACTIVO: ' + ${usuarioActual.rol}">ROL</span>
+                <h1 class="h3 fw-bold mb-1" th:text="'Bienvenido(a), ' + ${usuarioActual.nombreCompleto}">Bienvenido</h1>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-building me-1"></i><span th:text="${usuarioActual.organizacion}">Org</span> &bull;
+                    <i class="bi bi-geo-alt me-1"></i><span th:text="${usuarioActual.distrito}">Distrito</span>
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end d-flex flex-wrap gap-2 justify-content-md-end">
+                <a sec:authorize="hasAnyRole('DONANTE','ADMIN')" th:href="@{/donaciones/nueva}" class="btn btn-mw-accent">
+                    <i class="bi bi-plus-circle me-1"></i>Publicar Alimento
+                </a>
+                <a th:href="@{/donaciones}" class="btn btn-mw-primary">
+                    <i class="bi bi-basket2 me-1"></i>Ver Lotes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="mw-kpi">
+                <div class="mw-kpi__label">Kg Rescatados</div>
+                <div class="mw-kpi__value" th:text="${kgRescatados} + ' kg'">0 kg</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="mw-kpi">
+                <div class="mw-kpi__label">Raciones Logradas</div>
+                <div class="mw-kpi__value" th:text="${racionesEstimadas}">0</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="mw-kpi">
+                <div class="mw-kpi__label">CO₂ Evitado</div>
+                <div class="mw-kpi__value" th:text="${co2Evitado} + ' kg'">0 kg</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="mw-kpi">
+                <div class="mw-kpi__label">Disponibles Ahora</div>
+                <div class="mw-kpi__value" th:text="${lotesDisponibles}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="mw-card">
+        <div class="mw-card__header d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-clock-history me-1 text-success"></i>Actividad Reciente de Entregas</h2>
+            <a th:href="@{/reservas}" class="btn btn-outline-secondary btn-sm">Ver historial completo</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-uppercase">
+                    <tr>
+                        <th>Código</th>
+                        <th>Alimento</th>
+                        <th>Donante</th>
+                        <th>Comedor Beneficiario</th>
+                        <th>Cantidad</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(misReservas)}">
+                        <td colspan="6" class="text-center text-muted py-4">Aún no registras reservas o entregas recientes.</td>
+                    </tr>
+                    <tr th:each="r : ${misReservas}">
+                        <td class="fw-bold" th:text="${r.codigoReserva}">RES</td>
+                        <td th:text="${r.donacion.titulo}">Lote</td>
+                        <td th:text="${r.donacion.donante.organizacion}">Donante</td>
+                        <td th:text="${r.comedor.organizacion}">Comedor</td>
+                        <td th:text="${r.donacion.cantidadKg} + ' kg'">0 kg</td>
+                        <td>
+                            <span class="badge mw-badge-reservado" th:if="${r.estado.name() == 'PENDIENTE_RECOJO'}">PENDIENTE RECOJO</span>
+                            <span class="badge mw-badge-entregado" th:if="${r.estado.name() == 'ENTREGADO'}">ENTREGADO</span>
+                            <span class="badge bg-secondary" th:if="${r.estado.name() == 'CANCELADO'}">CANCELADO</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Rescate Alimentario Solidario en Huancayo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<header class="mw-hero">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-8">
+                <span class="mw-hero__badge mb-3">
+                    <i class="bi bi-geo-alt-fill me-1"></i>Huancayo, El Tambo y Chilca — Región Junín
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Rescatamos alimentos próximos a vencer para nutrir a los comedores populares de Huancayo
+                </h1>
+                <p class="lead opacity-90 mb-4">
+                    Mikhuy Wanka conecta en tiempo real a panaderías, mercados y minimarkets con comedores populares
+                    y ollas comunes, transformando mermas comerciales en raciones dignas y reduciendo el impacto ambiental.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a sec:authorize="isAnonymous()" th:href="@{/registro}" class="btn btn-mw-accent btn-lg px-4">
+                        <i class="bi bi-person-plus-fill me-2"></i>Registrar Comercio o Comedor
+                    </a>
+                    <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-shield-lock me-2"></i>Ingresar al Sistema
+                    </a>
+                    <a sec:authorize="isAuthenticated()" th:href="@{/donaciones}" class="btn btn-mw-accent btn-lg px-4">
+                        <i class="bi bi-basket2-fill me-2"></i>Ir al Tablero de Alimentos
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bg-white text-dark rounded-4 p-4 shadow">
+                    <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+                        <i class="bi bi-shield-check text-success me-1"></i>Compromiso Ético y Seguridad
+                    </h2>
+                    <ul class="list-unstyled small mb-0 d-grid gap-2">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Control de acceso RBAC (Zero Trust)</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Trazabilidad completa de entregas</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Validación de inocuidad (sin productos vencidos)</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>100% gratuito para organizaciones sociales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container my-5">
+    <!-- Métricas reales de impacto social desde PostgreSQL -->
+    <section class="mb-5" aria-labelledby="tituloMetricas">
+        <h2 id="tituloMetricas" class="h4 fw-bold mb-3">Impacto Social y Ambiental Acumulado</h2>
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="mw-kpi">
+                    <div class="mw-kpi__label">Alimentos Rescatados</div>
+                    <div class="mw-kpi__value" th:text="${kgRescatados} + ' kg'">0 kg</div>
+                    <div class="small text-muted">Evitados de convertirse en merma</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="mw-kpi">
+                    <div class="mw-kpi__label">Raciones Solidarias</div>
+                    <div class="mw-kpi__value" th:text="${racionesEstimadas}">0</div>
+                    <div class="small text-muted">Estándar FAO (~400 g por ración)</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="mw-kpi">
+                    <div class="mw-kpi__label">CO₂ Evitado</div>
+                    <div class="mw-kpi__value" th:text="${co2Evitado} + ' kg'">0 kg</div>
+                    <div class="small text-muted">Huella de carbono mitigada</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="mw-kpi">
+                    <div class="mw-kpi__label">Lotes Disponibles Hoy</div>
+                    <div class="mw-kpi__value" th:text="${lotesDisponibles}">0</div>
+                    <div class="small text-muted" th:text="${comedoresActivos} + ' comedores y ' + ${donantesActivos} + ' donantes activos'">Red activa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vista previa de lotes urgentes -->
+    <section aria-labelledby="tituloLotes">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 id="tituloLotes" class="h4 fw-bold mb-0">Lotes Disponibles Prioritarios en Huancayo</h2>
+            <a th:href="@{/donaciones}" class="btn btn-outline-success btn-sm fw-semibold">Ver catálogo completo</a>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" th:each="lote : ${destacados}">
+                <article class="mw-card h-100 d-flex flex-column">
+                    <div class="mw-card__header d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary" th:text="${lote.categoria}">Categoría</span>
+                        <span class="badge mw-badge-urgente" th:if="${lote.diasParaVencer <= 1}">
+                            <i class="bi bi-alarm me-1"></i>Urgente (Hoy/Mañana)
+                        </span>
+                        <span class="badge mw-badge-disponible" th:if="${lote.diasParaVencer > 1}"
+                              th:text="'Vence en ' + ${lote.diasParaVencer} + ' días'">Vence</span>
+                    </div>
+                    <div class="p-3 flex-grow-1">
+                        <h3 class="h5 fw-bold mb-2" th:text="${lote.titulo}">Título</h3>
+                        <p class="small text-muted mb-3" th:text="${lote.descripcion}">Descripción</p>
+                        <div class="small">
+                            <div><i class="bi bi-geo-alt text-danger me-1"></i><strong th:text="${lote.distrito}">Distrito</strong></div>
+                            <div><i class="bi bi-box-seam text-success me-1"></i>
+                                <span th:text="${lote.cantidadKg} + ' kg (~' + ${lote.racionesEstimadas} + ' raciones)'"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 border-top bg-light">
+                        <a th:href="@{/donaciones}" class="btn btn-mw-primary btn-sm w-100">Ingresar para Reservar</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

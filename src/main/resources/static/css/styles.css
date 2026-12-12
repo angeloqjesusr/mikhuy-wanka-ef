@@ -1,0 +1,181 @@
+/* =============================================================================
+   MIKHUY WANKA - Hoja de Estilos Accesible y Responsiva (CSS3 + BEM)
+   Autor: Angelo Jesús Quintana Rosales | Huancayo, Junín
+   Contraste WCAG 2.1 AA optimizado para usuarios con distintos niveles digitales
+   ============================================================================= */
+
+:root {
+    --mw-primary: #0f766e;
+    --mw-primary-dark: #115e59;
+    --mw-primary-soft: #ccfbf1;
+    --mw-accent: #d97706;
+    --mw-accent-soft: #fef3c7;
+    --mw-danger: #be123c;
+    --mw-bg: #f8fafc;
+    --mw-surface: #ffffff;
+    --mw-text: #0f172a;
+    --mw-muted: #475569;
+    --mw-border: #e2e8f0;
+    --mw-radius: 14px;
+    --mw-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--mw-bg);
+    color: var(--mw-text);
+    line-height: 1.6;
+}
+
+/* Navbar Accesible */
+.mw-navbar {
+    background: linear-gradient(90deg, #0b4f4a 0%, #0f766e 100%);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.mw-navbar__brand {
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    font-size: 1.25rem;
+}
+
+/* Hero Social */
+.mw-hero {
+    background: linear-gradient(135deg, #0b4f4a 0%, #0f766e 60%, #115e59 100%);
+    color: #ffffff;
+    padding: 4rem 0 3.5rem;
+}
+
+.mw-hero__badge {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Tarjetas KPI */
+.mw-kpi {
+    background: var(--mw-surface);
+    border: 1px solid var(--mw-border);
+    border-radius: var(--mw-radius);
+    padding: 1.4rem;
+    box-shadow: var(--mw-shadow);
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+.mw-kpi:hover {
+    transform: translateY(-3px);
+}
+
+.mw-kpi__value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--mw-primary);
+    line-height: 1.15;
+}
+
+.mw-kpi__label {
+    font-size: 0.85rem;
+    color: var(--mw-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* Tarjetas de Donación */
+.mw-card {
+    background: var(--mw-surface);
+    border: 1px solid var(--mw-border);
+    border-radius: var(--mw-radius);
+    box-shadow: var(--mw-shadow);
+    overflow: hidden;
+}
+
+.mw-card__header {
+    background-color: #f1f5f9;
+    border-bottom: 1px solid var(--mw-border);
+    padding: 0.9rem 1.25rem;
+}
+
+.btn-mw-primary {
+    background-color: var(--mw-primary);
+    border-color: var(--mw-primary);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.55rem 1.15rem;
+    border-radius: 10px;
+}
+
+.btn-mw-primary:hover {
+    background-color: var(--mw-primary-dark);
+    border-color: var(--mw-primary-dark);
+    color: #ffffff;
+}
+
+.btn-mw-accent {
+    background-color: var(--mw-accent);
+    border-color: var(--mw-accent);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.btn-mw-accent:hover {
+    background-color: #b45309;
+    color: #ffffff;
+}
+
+.mw-badge-urgente {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    font-weight: 700;
+}
+
+.mw-badge-disponible {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    font-weight: 700;
+}
+
+.mw-badge-reservado {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-weight: 700;
+}
+
+.mw-badge-entregado {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    font-weight: 700;
+}
+
+.mw-footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* Foco accesible para navegación por teclado */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--mw-accent) !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .mw-hero {
+        padding: 2.5rem 0 2rem;
+    }
+    .mw-kpi__value {
+        font-size: 1.6rem;
+    }
+}

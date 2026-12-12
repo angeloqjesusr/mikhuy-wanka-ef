@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso Denegado 403')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5 text-center">
+    <div class="mw-card p-5 mx-auto" style="max-width: 560px;">
+        <i class="bi bi-shield-x text-danger display-3"></i>
+        <h1 class="h3 fw-bold mt-3">403 — Acceso Denegado (Control RBAC)</h1>
+        <p class="text-muted">
+            Por políticas de seguridad <strong>Zero Trust (mínimo privilegio)</strong>, tu rol actual no cuenta con
+            autorización para acceder a este recurso o modificar registros que pertenecen a otra organización.
+        </p>
+        <a th:href="@{/panel}" class="btn btn-mw-primary mt-2">Volver a mi Panel</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

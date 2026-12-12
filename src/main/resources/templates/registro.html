@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registro Comunitario')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="mw-card p-4">
+                <h1 class="h4 fw-bold mb-1">Registro de Comercio Donante o Comedor Popular</h1>
+                <p class="small text-muted mb-4">Complete sus datos para participar en la red solidaria de Huancayo.</p>
+
+                <div th:if="${errorRegistro}" class="alert alert-danger small" th:text="${errorRegistro}"></div>
+
+                <form th:action="@{/registro}" th:object="${usuario}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="rolSeleccionado" class="form-label fw-semibold small">Tipo de Participante *</label>
+                            <select id="rolSeleccionado" name="rolSeleccionado" class="form-select" required>
+                                <option value="COMEDOR">Comedor Popular / Olla Común</option>
+                                <option value="DONANTE">Comercio / Mercado Donante</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="distrito" class="form-label fw-semibold small">Distrito (Huancayo) *</label>
+                            <select id="distrito" th:field="*{distrito}" class="form-select" required>
+                                <option th:each="d : ${distritos}" th:value="${d}" th:text="${d}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="organizacion" class="form-label fw-semibold small">Nombre del Comedor o Comercio *</label>
+                            <input type="text" id="organizacion" th:field="*{organizacion}" class="form-control" required
+                                   placeholder="Ej. Comedor Popular Santa Rosa / Panadería San Carlos">
+                            <div class="text-danger small" th:errors="*{organizacion}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nombreCompleto" class="form-label fw-semibold small">Responsable *</label>
+                            <input type="text" id="nombreCompleto" th:field="*{nombreCompleto}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{nombreCompleto}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="telefono" class="form-label fw-semibold small">Celular (9 dígitos) *</label>
+                            <input type="tel" id="telefono" th:field="*{telefono}" class="form-control" maxlength="9" required placeholder="987654321">
+                            <div class="text-danger small" th:errors="*{telefono}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold small">Correo Electrónico *</label>
+                            <input type="email" id="email" th:field="*{email}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{email}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="passwordPlano" class="form-label fw-semibold small">Contraseña (mín. 8 caracteres) *</label>
+                            <input type="password" id="passwordPlano" name="passwordPlano" class="form-control" minlength="8" required>
+                            <div class="text-danger small" th:if="${errorPassword}" th:text="${errorPassword}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-text small mt-3">
+                        <i class="bi bi-lock-fill text-success me-1"></i>
+                        Sus datos personales se protegen bajo la Ley N.° 29733 y su contraseña se cifra con BCrypt.
+                    </div>
+
+                    <button type="submit" class="btn btn-mw-primary w-100 mt-3 py-2">Crear Cuenta Segura</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

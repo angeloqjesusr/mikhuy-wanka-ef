@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Auditoría de Seguridad')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <h1 class="h3 fw-bold mb-1">Bitácora de Auditoría y Seguridad Web (No Repudio)</h1>
+    <p class="small text-muted mb-3">Registro cronológico de autenticaciones, operaciones críticas y bloqueos anti-IDOR.</p>
+
+    <div class="mw-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light text-uppercase">
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Usuario</th>
+                        <th>Evento</th>
+                        <th>Detalle</th>
+                        <th>Riesgo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${eventos}">
+                        <td th:text="${#temporals.format(e.fechaEvento, 'dd/MM/yyyy HH:mm:ss')}">Fecha</td>
+                        <td class="fw-semibold" th:text="${e.usuarioEmail}">Email</td>
+                        <td><code th:text="${e.tipoEvento}">EVENTO</code></td>
+                        <td th:text="${e.detalle}">Detalle</td>
+                        <td>
+                            <span class="badge bg-success" th:if="${e.nivelRiesgo == 'BAJO'}">BAJO</span>
+                            <span class="badge bg-warning text-dark" th:if="${e.nivelRiesgo == 'MEDIO'}">MEDIO</span>
+                            <span class="badge bg-danger" th:if="${e.nivelRiesgo == 'ALTO'}">ALTO</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

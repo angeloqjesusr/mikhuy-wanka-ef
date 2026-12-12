@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mikhuy Wanka - Plataforma Web de Rescate y Donación de Alimentos Próximos a Vencer en Huancayo, Junín.">
+    <title th:text="${titulo} + ' | Mikhuy Wanka - Huancayo'">Mikhuy Wanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark mw-navbar sticky-top" aria-label="Navegación principal">
+    <div class="container">
+        <a class="navbar-brand mw-navbar__brand d-flex align-items-center gap-2" th:href="@{/}">
+            <i class="bi bi-heart-pulse-fill text-warning" aria-hidden="true"></i>
+            <span>Mikhuy Wanka</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/panel}"><i class="bi bi-speedometer2 me-1"></i>Panel</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/donaciones}"><i class="bi bi-basket2 me-1"></i>Alimentos</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" th:href="@{/reservas}"><i class="bi bi-truck me-1"></i>Entregas</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link text-warning fw-semibold" th:href="@{/admin/usuarios}"><i class="bi bi-people me-1"></i>Usuarios</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link text-warning fw-semibold" th:href="@{/admin/auditoria}"><i class="bi bi-shield-lock me-1"></i>Auditoría</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2" sec:authorize="isAnonymous()">
+                <a class="btn btn-outline-light btn-sm px-3" th:href="@{/login}">Iniciar Sesión</a>
+                <a class="btn btn-mw-accent btn-sm px-3" th:href="@{/registro}">Unirse a la Red</a>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 text-white" sec:authorize="isAuthenticated()">
+                <span class="small d-none d-xl-inline">
+                    <i class="bi bi-person-circle me-1"></i>
+                    <strong sec:authentication="name">usuario</strong>
+                </span>
+                <span class="badge bg-warning text-dark" sec:authorize="hasRole('ADMIN')">ADMIN</span>
+                <span class="badge bg-info text-dark" sec:authorize="hasRole('DONANTE')">DONANTE</span>
+                <span class="badge bg-light text-dark" sec:authorize="hasRole('COMEDOR')">COMEDOR</span>
+                <form th:action="@{/logout}" method="post" class="d-inline m-0">
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>Salir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="mw-footer">
+    <div class="container">
+        <div class="row gy-3 align-items-center">
+            <div class="col-md-7">
+                <h2 class="h6 fw-bold text-white mb-1">Mikhuy Wanka — Red Solidaria de Rescate Alimentario (Huancayo, Junín)</h2>
+                <p class="small mb-0">
+                </p>
+            </div>
+            <div class="col-md-5 text-md-end small">
+                <div>Estudiante: <strong class="text-white">Angelo Jesús Quintana Rosales</strong></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/app.js}"></script>
+</footer>
+
+</body>
+</html>

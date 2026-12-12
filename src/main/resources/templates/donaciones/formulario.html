@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${modoEdicion} ? 'Editar Lote' : 'Publicar Lote Solidario')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="mw-card p-4">
+                <h1 class="h4 fw-bold mb-1" th:text="${modoEdicion} ? 'Editar Lote de Alimento' : 'Publicar Nuevo Lote Próximo a Vencer'">Formulario</h1>
+                <p class="small text-muted mb-4">Complete la información garantizando condiciones aptas de inocuidad alimentaria.</p>
+
+                <form th:action="@{/donaciones/guardar}" th:object="${donacion}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label for="titulo" class="form-label fw-semibold small">Nombre del Alimento / Lote *</label>
+                            <input type="text" id="titulo" th:field="*{titulo}" class="form-control" required
+                                   placeholder="Ej. Pan integral del día / Verduras frescas surtidas">
+                            <div class="text-danger small" th:errors="*{titulo}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="categoria" class="form-label fw-semibold small">Categoría *</label>
+                            <select id="categoria" th:field="*{categoria}" class="form-select" required>
+                                <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="cantidadKg" class="form-label fw-semibold small">Cantidad (kg) *</label>
+                            <input type="number" step="0.5" min="0.5" max="2000" id="cantidadKg" th:field="*{cantidadKg}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{cantidadKg}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fechaVencimiento" class="form-label fw-semibold small">Fecha de Vencimiento *</label>
+                            <input type="date" id="fechaVencimiento" th:field="*{fechaVencimiento}" class="form-control" required>
+                            <div class="text-danger small" th:errors="*{fechaVencimiento}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="distrito" class="form-label fw-semibold small">Distrito de Recojo *</label>
+                            <select id="distrito" th:field="*{distrito}" class="form-select" required>
+                                <option th:each="d : ${distritos}" th:value="${d}" th:text="${d}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <div id="previewRaciones" class="alert alert-success py-2 small mb-0" role="status" aria-live="polite">
+                                Ingrese los kilogramos para calcular el impacto social estimado.
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label for="direccionRecojo" class="form-label fw-semibold small">Dirección y Referencia de Recojo *</label>
+                            <input type="text" id="direccionRecojo" th:field="*{direccionRecojo}" class="form-control" required
+                                   placeholder="Ej. Jr. Ancash 480, cerca al Parque Constitución">
+                            <div class="text-danger small" th:errors="*{direccionRecojo}"></div>
+                        </div>
+                        <div class="col-12">
+                            <label for="descripcion" class="form-label fw-semibold small">Descripción y Estado de Conservación *</label>
+                            <textarea id="descripcion" th:field="*{descripcion}" rows="3" class="form-control" required
+                                      placeholder="Indique empaque, refrigeración requerida y horario sugerido de recojo..."></textarea>
+                            <div class="text-danger small" th:errors="*{descripcion}"></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a th:href="@{/donaciones}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-mw-primary">
+                            <i class="bi bi-check2-circle me-1"></i>Guardar Lote
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
